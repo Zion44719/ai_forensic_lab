@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forensic Analysis Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="lab">
+
+  <header class="lab-header">
+    <div class="lab-title-row">
+      <div>
+        <h1 class="lab-title">Forensic Analysis Lab</h1>
+        <p class="lab-subtitle">signal &amp; frequency-domain image authentication</p>
+      </div>
+    </div>
+
+    <div class="scanstrip" id="scanstrip">
+      <svg viewBox="0 0 800 46" preserveAspectRatio="none">
+        <path class="trace" d="M0,23 L20,23 L30,8 L40,38 L55,23 L90,23 L100,12 L110,34 L120,23
+          L160,23 L172,4 L184,42 L196,23 L240,23 L255,16 L270,30 L285,23
+          L330,23 L345,9 L360,37 L375,23 L420,23 L432,18 L444,28 L456,23
+          L500,23 L515,6 L530,40 L545,23 L590,23 L602,14 L614,32 L626,23
+          L670,23 L685,10 L700,36 L715,23 L760,23 L772,17 L784,29 L800,23" />
+      </svg>
+      <div class="sweep"></div>
+    </div>
+    <div class="status-line" id="statusLine">awaiting subject file</div>
+  </header>
+
+  <div class="case-meta">
+    <div><span class="k">CASE</span> <span id="caseId">--</span></div>
+    <div><span class="k">FILE</span> <span id="fileName">--</span></div>
+    <div><span class="k">EXHIBITS</span> <span id="exhibitCount">--</span></div>
+    <div><span class="k">ELAPSED</span> <span id="elapsed">--</span></div>
+  </div>
+
+  <div class="error-banner" id="errorBanner"></div>
+
+  <div class="dropzone" id="dropzone">
+    <div class="dz-label">Drop image here, or click to select a file</div>
+    <div class="dz-sub">JPG / PNG / BMP / WEBP, up to 20MB. Analysis runs locally against the exhibit sequence below.</div>
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/bmp,image/webp">
+  </div>
+
+  <div id="results">
+    <div id="exhibitList"></div>
+
+    <div class="verdict-block">
+      <div class="verdict-word" id="verdictWord">--</div>
+      <div class="verdict-sub" id="verdictSub">--</div>
+    </div>
+
+    <p class="disclaimer">
+      This report aggregates signal-level forensic indicators computed directly from the
+      uploaded file (metadata, recompression error, frequency-domain spectrum, and noise-residual
+      consistency), plus a learned classifier exhibit when trained weights are present. It is not a
+      certified determination of authenticity and should not be the sole basis for a high-stakes
+      decision. See the project README for methodology, scoring, and the limitations of each exhibit.
+    </p>
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

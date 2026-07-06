@@ -1,0 +1,14 @@
+# Core forensics pipeline (Exhibits A-D) -- everything needed for these
+# works fully offline, no pretrained weights or external downloads.
+numpy>=1.26
+scipy>=1.11
+Pillow>=10.0
+opencv-python-headless>=4.9
+Flask>=3.0
+Werkzeug>=3.0
+
+# Classifier module (Exhibit E) -- architecture, training loop, and
+# inference all work with these installed. Training requires your own
+# copy of FaceForensics++ / DFDC / Celeb-DF (see classifier/README.md).
+torch>=2.2
+torchvision>=0.17

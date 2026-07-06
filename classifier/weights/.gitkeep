@@ -1,0 +1,5 @@
+This directory is intentionally empty in the shipped repo.
+
+Train a model with classifier/train.py (see classifier/README.md) and
+save its checkpoint here as model.pt -- forensics/pipeline.py and
+classifier/infer.py both look for it at this exact path by default.
